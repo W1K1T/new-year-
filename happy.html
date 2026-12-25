@@ -1,0 +1,262 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Моё сообщение</title>
+<style>
+•	{ box-sizing: border-box; }
+
+body {
+font-family: Arial, sans-serif;
+background: #0d0d0d;
+color: #fff;
+margin: 0;
+min-height: 100vh;
+}
+
+/* ---------- ЭКРАН-ЗАГЛУШКА ---------- */
+#gate {
+position: fixed;
+inset: 0;
+background: #0d0d0d;
+display: flex;
+flex-direction: column;
+justify-content: center;
+align-items: center;
+z-index: 100;
+transition: opacity 0.5s ease;
+}
+#gate.hidden {
+opacity: 0;
+pointer-events: none;
+}
+
+/* ---------- ОБЁРТКА, ПУЛЬСИРУЕТ ВМЕСТЕ С ЛАМПОЧКАМИ ---------- */
+.garland-wrap {
+position: relative;
+display: inline-block;
+
+animation: pulse 1.6s infinite;
+}
+
+@keyframes pulse {
+0%, 100% { transform: scale(1); }
+50% { transform: scale(1.06); }
+}
+
+/* ---------- КНОПКА ---------- */
+.garland-btn {
+position: relative;
+font-size: 18px;
+font-weight: bold;
+padding: 16px 32px;
+border: none;
+border-radius: 14px;
+background: #ff4d6d;
+color: #fff;
+cursor: pointer;
+box-shadow: 0 6px 18px rgba(255,77,109,0.35);
+transition: transform 0.15s;
+
+z-index: 2;
+}
+.garland-btn:active { transform: scale(0.96); }
+
+/* ---------- ЛАМПОЧКИ ---------- */
+.bulb {
+position: absolute;
+width: 12px;
+height: 12px;
+border-radius: 50%;
+background: #fff;
+box-shadow: 0 0 8px currentColor, 0 0 16px currentColor;
+animation: colorShift 2s linear infinite;
+z-index: 3;
+}
+
+/* --- ВЕРХНИЙ КРАЙ (5 штук) --- */
+.bulb.t1 { top: -6px; left: 8%; }
+.bulb.t2 { top: -6px; left: 29%; }
+.bulb.t3 { top: -6px; left: 50%; transform: 
+
+translateX(-50%); }
+.bulb.t4 { top: -6px; right: 29%; }
+.bulb.t5 { top: -6px; right: 8%; }
+
+/* --- НИЖНИЙ КРАЙ (5 штук) --- */
+.bulb.b1 { bottom: -6px; left: 8%; }
+.bulb.b2 { bottom: -6px; left: 29%; }
+.bulb.b3 { bottom: -6px; left: 50%; transform: translateX(-50%); }
+.bulb.b4 { bottom: -6px; right: 29%; }
+.bulb.b5 { bottom: -6px; right: 8%; }
+
+/* --- БОКА --- */
+.bulb.l { top: 50%; left: -6px; transform: translateY(-50%); }
+.bulb.r { top: 50%; right: -6px; transform: translateY(-50%); }
+
+/* --- УГЛЫ --- */
+.bulb.tl { top: -6px; left: -6px; }
+.bulb.tr { top: -6px; right: -6px; }
+
+.bulb.bl { bottom: -6px; left: -6px; }
+.bulb.br { bottom: -6px; right: -6px; }
+
+/* ---------- ПЕРЕЛИВАНИЕ 8 ЦВЕТОВ ---------- */
+@keyframes colorShift {
+0% { color: #ff4d6d; background: #ff4d6d; }
+12% { color: #ff9f43; background: #ff9f43; }
+25% { color: #ffd93d; background: #ffd93d; }
+37% { color: #4dff88; background: #4dff88; }
+50% { color: #4dd2ff; background: #4dd2ff; }
+62% { color: #6c5ce7; background: #6c5ce7; }
+75% { color: #ff6bcb; background: #ff6bcb; }
+87% { color: #ffffff; background: #ffffff; }
+100% { color: #ff4d6d; background: #ff4d6d; }
+}
+
+/* Задержки — волна по кругу */
+.bulb:nth-child(1) { animation-delay: 0s; }
+.bulb:nth-child(2) { animation-delay: 0.12s; }
+.bulb:nth-child(3) { animation-delay: 0.24s; }
+.bulb:nth-child(4) { animation-delay: 0.36s; }
+
+.bulb:nth-child(5) { animation-delay: 0.48s; }
+.bulb:nth-child(6) { animation-delay: 0.6s; }
+.bulb:nth-child(7) { animation-delay: 0.72s; }
+.bulb:nth-child(8) { animation-delay: 0.84s; }
+.bulb:nth-child(9) { animation-delay: 0.96s; }
+.bulb:nth-child(10) { animation-delay: 1.08s; }
+.bulb:nth-child(11) { animation-delay: 1.2s; }
+.bulb:nth-child(12) { animation-delay: 1.32s; }
+.bulb:nth-child(13) { animation-delay: 1.44s; }
+.bulb:nth-child(14) { animation-delay: 1.56s; }
+.bulb:nth-child(15) { animation-delay: 1.68s; }
+.bulb:nth-child(16) { animation-delay: 1.8s; }
+
+#gate small {
+margin-top: 22px;
+color: #888;
+font-size: 13px;
+}
+
+/* ---------- САМ САЙТ ---------- */
+#site {
+
+display: none;
+justify-content: center;
+align-items: center;
+min-height: 100vh;
+padding: 20px;
+}
+#site.visible { display: flex; }
+
+.card {
+max-width: 500px;
+width: 100%;
+background: #1e1e1e;
+border-radius: 16px;
+padding: 28px;
+box-shadow: 0 8px 24px rgba(0,0,0,0.4);
+text-align: center;
+animation: fadeIn 0.6s ease;
+}
+@keyframes fadeIn {
+from { opacity: 0; transform: translateY(16px); }
+to { opacity: 1; transform: translateY(0); }
+
+}
+h1 { font-size: 22px; margin: 0 0 16px; }
+p { font-size: 16px; line-height: 1.6; color: #ddd; white-space: pre-wrap; }
+
+/* ---------- МЕСТО ДЛЯ ФОТО ---------- */
+.photo-frame {
+width: 100%;
+margin: 0 0 20px;
+border-radius: 14px;
+overflow: hidden;
+background: #2a2a2a;
+border: 2px solid #ff4d6d;
+box-shadow: 0 6px 18px rgba(255,77,109,0.25);
+}
+.photo-frame img {
+display: block;
+width: 100%;
+height: auto;
+object-fit: cover;
+}
+
+
+audio { width: 100%; margin-top: 20px; }
+</style>
+</head>
+<body>
+
+<!-- ЗАГЛУШКА -->
+<div id="gate">
+<div class="garland-wrap">
+<!-- верх -->
+<span class="bulb t1"></span>
+<span class="bulb t2"></span>
+<span class="bulb t3"></span>
+<span class="bulb t4"></span>
+<span class="bulb t5"></span>
+<!-- углы и бока -->
+<span class="bulb tr"></span>
+<span class="bulb r"></span>
+<span class="bulb br"></span>
+<!-- низ -->
+<span class="bulb b5"></span>
+
+<span class="bulb b4"></span>
+<span class="bulb b3"></span>
+<span class="bulb b2"></span>
+<span class="bulb b1"></span>
+<!-- углы и бока -->
+<span class="bulb bl"></span>
+<span class="bulb l"></span>
+<span class="bulb tl"></span>
+
+<button id="startBtn" class="garland-btn">Просмотреть поздравление</button>
+</div>
+<small>Нажмите, чтобы открыть сайт поздравления</small>
+</div>
+
+<!-- САЙТ -->
+<div id="site">
+<div class="card">
+<h1>С НАСТУПАЮЩИМ НОВЫМ 2027 ГОДОМ!</h1>
+
+<!-- МЕСТО ДЛЯ ФОТО -->
+
+<div class="photo-frame">
+<img src="photo.jpg" alt="Фото">
+</div>
+
+<p>Дорогие коллеги, с праздником! Пусть 
+новый год подарит больше поводов для
+гордости за результаты и меньше
+- для стресса. Благополучия и 
+стрессоустойчивости вам!</p>
+<audio id="audio" controls loop>
+<source src="music.mp3" type="audio/mpeg">
+Ваш браузер не поддерживает аудио.
+</audio>
+</div>
+</div>
+
+<script>
+const gate = document.getElementById('gate');
+const site = document.getElementById('site');
+const audio = document.getElementById('audio');
+
+document.getElementById('startBtn').addEventListener('click', () => {
+gate.classList.add('hidden');
+site.classList.add('visible');
+audio.play().catch(() => {});
+});
+</script>
+
+</body>
+</html>
